@@ -1,7 +1,7 @@
 (function(){
 // EN translations. Bulgarian is the default text kept in the HTML itself.
 var EN={
-"nav.video":"Video","vd.h":"A walk through STEVORA","vd.lead":"The hub, the browser, iPhone and iPad, Android and the wall panel — in just over a minute.",
+"nav.video":"Video","vd.h":"A walk through STEVORA","vd.live.h":"STEVORA OS live","vd.live.lead":"The whole system in action: lighting, climate, security, the live energy flow, the AI assistant and settings.","vd.lead":"The hub, the browser, iPhone and iPad, Android and the wall panel — in just over a minute.",
 "nav.idea":"Idea","nav.features":"Features","nav.how":"How it works","nav.install":"Installation","nav.compare":"Comparison","nav.faq":"FAQ","nav.cta":"Enquire",
 "hero.eyebrow":"A smart home operating system",
 "hero.h1":"Your home, <em>one calm interface.</em>",
@@ -56,7 +56,7 @@ var EN={
 "ad.4h":"Smart radiator thermostat","ad.4":"Temperature by room, schedules and the climate centre. Valve compatibility is checked at the survey. Works through a Zigbee coordinator.","ad.4p":"€35 each",
 "ad.5h":"Zigbee coordinator","ad.5":"A USB module for the hub for Zigbee devices (thermostats, sensors). Needed only once.","ad.5p":"€37",
 "ad.ph":"“Heating” package","ad.pd":"Smart heating by room.","ad.pi1":"4 smart radiator thermostats","ad.pi2":"Zigbee coordinator","ad.pi3":"Setup in STEVORA (rooms, temperatures, schedules) — included when ordered with installation",
-"ad.fine":"Prices are for the devices themselves, excluding installation and travel. Connecting electrical modules and breakers is agreed according to the electrical system. The final price of electrical modules and breakers is set according to the requirements of the home's electrical system. Compatibility with a specific device is confirmed at the survey.",
+"ad.fine":"Prices are for the devices themselves, excluding installation and travel. Connecting electrical modules and breakers is agreed according to the electrical system. Compatibility with a specific device is confirmed at the survey.",
 "nav.soon":"Coming soon",
 "sn.h":"Coming soon","sn.lead":"We are working on cloud services and an AI assistant that will extend STEVORA. The home keeps working locally without them.","sn.badge":"Coming soon",
 "sn.1h":"STEVORA Cloud Basic","sn.1d":"Basic system monitoring.","sn.1p":"€0","sn.1s":"included","sn.1i1":"Anonymous system-health reports: version, hardware, issues","sn.1i2":"Notifications about problems and recommendations right in STEVORA","sn.1i3":"No name, address or contacts",
@@ -112,7 +112,7 @@ function setLang(l){
   alts.forEach(function(e){var k=e.dataset.i18nAlt;e.setAttribute("alt",(l==="en"&&EN[k])?EN[k]:e.dataset.bg)});
   document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});
   document.title=l==="en"?"STEVORA — Your home, one calm interface":"STEVORA — Домът ти, един спокоен интерфейс";
-  var tv=document.getElementById('tour');if(tv){var wasPlaying=false;tv.poster='assets/video/poster-'+l+'.jpg';tv.querySelector('source').src='assets/video/stevora-'+l+'.mp4';tv.load()}
+  var tv=document.getElementById('tour');if(tv){var wasPlaying=false;tv.poster='assets/video/poster-'+l+'.jpg';tv.querySelector('source').src='assets/video/stevora-'+l+'.mp4';tv.load()}var lv=document.getElementById('live');if(lv){lv.poster='assets/video/os-live-poster-'+l+'.jpg';lv.querySelector('source').src='assets/video/os-live-'+l+'.mp4';lv.load()}
   fillSite();
   try{localStorage.setItem("stevora-lang",l)}catch(e){}
 }
