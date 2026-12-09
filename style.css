@@ -106,3 +106,4 @@ footer{padding:50px clamp(16px,4vw,48px);border-top:1px solid var(--line);max-wi
 .hubcap h3{font-size:28px;margin:0 0 8px}.hubcap p{color:var(--mut);margin:0 0 16px}
 .hubmini{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hubmini img{border-radius:14px;border:1px solid var(--line)}
 @media(max-width:900px){.hubfig{grid-template-columns:1fr}}
+.tour{width:100%;max-width:1100px;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#000;display:block}

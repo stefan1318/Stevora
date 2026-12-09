@@ -1,6 +1,7 @@
 (function(){
 // EN translations. Bulgarian is the default text kept in the HTML itself.
 var EN={
+"nav.video":"Video","vd.h":"A walk through STEVORA","vd.lead":"The hub, the browser, iPhone and iPad, Android and the wall panel — in just over a minute.",
 "nav.idea":"Idea","nav.features":"Features","nav.how":"How it works","nav.install":"Installation","nav.compare":"Comparison","nav.faq":"FAQ","nav.cta":"Enquire",
 "hero.eyebrow":"A smart home operating system",
 "hero.h1":"Your home, <em>one calm interface.</em>",
@@ -111,6 +112,7 @@ function setLang(l){
   alts.forEach(function(e){var k=e.dataset.i18nAlt;e.setAttribute("alt",(l==="en"&&EN[k])?EN[k]:e.dataset.bg)});
   document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});
   document.title=l==="en"?"STEVORA — Your home, one calm interface":"STEVORA — Домът ти, един спокоен интерфейс";
+  var tv=document.getElementById('tour');if(tv){var wasPlaying=false;tv.poster='assets/video/poster-'+l+'.jpg';tv.querySelector('source').src='assets/video/stevora-'+l+'.mp4';tv.load()}
   fillSite();
   try{localStorage.setItem("stevora-lang",l)}catch(e){}
 }
