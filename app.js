@@ -62,6 +62,7 @@ var EN={
 "sn.2h":"STEVORA Cloud Care","sn.2d":"Support and remote help.","sn.2p":"€3.99/mo","sn.2s":"incl. VAT","sn.2i1":"A linked home profile and support history","sn.2i2":"Remote access by a technician only with your consent, limited in time","sn.2i3":"Priority help when something goes wrong",
 "sn.3h":"STEVORA AI","sn.3d":"A home assistant with voice and text commands.","sn.3p":"from €2.99/mo","sn.3s":"incl. VAT","sn.3i1":"Control and questions about the home in Bulgarian and English","sn.3i2":"Processed on servers in the EU","sn.3i3":"3-day free trial on request","sn.3i4":"<b>Standard €2.99/mo</b> — a fast assistant for everyday commands","sn.3i5":"<b>Plus €15.99/mo</b> — more accurate for complex requests",
 "sn.fine":"Cloud Care and STEVORA AI are optional. There is no remote access to the home without the home's consent. Payment will be through STEVORA and later also through the app stores.",
+"alt.hub":"STEVORA hub","hub.h":"STEVORA Hub","hub.p":"A small hub for the home with a case carrying the STEVORA engraving, cooling and a status light. It arrives with STEVORA OS pre-installed.",
 "inst.price":"Price: [to be filled in]",
 "inst.s1":"Enquiry","inst.s2":"Survey and quote","inst.s3":"Installation","inst.s4":"Training",
 "inst.fine":"Installing onto a card or disk erases its contents. We keep a backup before changes.",
