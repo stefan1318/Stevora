@@ -1,4 +1,17 @@
-# STEVORA — рекламен сайт (чернова)
-Статичен сайт (HTML/CSS/JS), BG + EN. Отвори `index.html`.
-Попълни `config.js` (имейл, телефон, фирма, URL на политиката за поверителност). Цените са „[да се попълни]“ в index.html.
-Не е публикуван в интернет. Скрийншотите са от тестова среда с примерни данни.
+# STEVORA — website
+
+Static website (HTML, CSS, JavaScript) for STEVORA, in Bulgarian and English: idea, features, packages and prices, services, honest comparison, coming-soon cloud and AI services, walkthrough videos and an installation enquiry form.
+
+Live site: https://stefan1318.github.io/Stevora/ (GitHub Pages, branch `main`).
+
+## Structure
+- `index.html`, `style.css`, `app.js` — page, styles, language switch and English texts (`data-i18n`).
+- `config.js` — contact data and links to the legal documents (e-mail, phone, owner, privacy, terms, license, notices).
+- `assets/` — logo, screenshots, hub images and the walkthrough videos (`assets/video`, with voice-over, BG and EN).
+
+## Notes
+- All prices on the site include VAT.
+- The enquiry form opens the visitor's own mail client; the site stores nothing and uses no tracking cookies or external scripts.
+- Legal documents live in the public [stevora-os-updates](https://github.com/stefan1318/stevora-os-updates) repository: [PRIVACY.md](https://github.com/stefan1318/stevora-os-updates/blob/main/PRIVACY.md), [TERMS.md](https://github.com/stefan1318/stevora-os-updates/blob/main/TERMS.md), [LICENSE](https://github.com/stefan1318/stevora-os-updates/blob/main/LICENSE), [THIRD_PARTY_NOTICES.md](https://github.com/stefan1318/stevora-os-updates/blob/main/THIRD_PARTY_NOTICES.md).
+- Copyright (c) 2026 Stefan Bojidarov Georgiev. All rights reserved. The STEVORA name and logos are trademarks of the owner; Home Assistant is a trademark of the Open Home Foundation, with which STEVORA is not affiliated.
+- Contact: stephan.georgiev13@gmail.com
