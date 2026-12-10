@@ -108,3 +108,7 @@ footer{padding:50px clamp(16px,4vw,48px);border-top:1px solid var(--line);max-wi
 @media(max-width:900px){.hubfig{grid-template-columns:1fr}}
 .tour{width:100%;max-width:1100px;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#000;display:block}
 .vd-sub{margin:44px 0 6px;font-size:1.5rem}
+.vd-phones{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.vd-phones figure{margin:0;text-align:center;color:var(--muted,#9fb0cc)}
+.tour.phone{width:min(340px,80vw);max-width:340px;aspect-ratio:720/1816}
+.vd-phones figcaption{margin-top:8px;font-weight:600}
