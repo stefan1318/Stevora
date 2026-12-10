@@ -1,7 +1,7 @@
 (function(){
 // EN translations. Bulgarian is the default text kept in the HTML itself.
 var EN={
-"nav.video":"Video","vd.h":"A walk through STEVORA","vd.apps.h":"The apps live","vd.apps.lead":"iPhone and Android: home, climate, energy and the AI assistant with the breathing orb.","vd.live.h":"STEVORA OS live","vd.live.lead":"The whole system in action: lighting, climate, security, the live energy flow, the AI assistant and settings.","vd.lead":"The hub, the browser, iPhone and iPad, Android and the wall panel — in just over a minute.",
+"nav.video":"Video","vd.h":"A walk through STEVORA","vd.apps.h":"The apps live","vd.apps.lead":"iPhone and Android: home, climate, energy and the AI assistant with the breathing orb.","vd.live.h":"STEVORA OS live","vd.live.lead":"The whole system in action: lighting, climate, security, the live energy flow, the AI assistant and settings.","vd.lead":"The hub, the browser, iPhone and iPad, Android and the wall panel — with a voice-over explaining what happens.",
 "nav.idea":"Idea","nav.features":"Features","nav.how":"How it works","nav.install":"Installation","nav.compare":"Comparison","nav.faq":"FAQ","nav.cta":"Enquire",
 "hero.eyebrow":"A smart home operating system",
 "hero.h1":"Your home, <em>one calm interface.</em>",
