@@ -1,6 +1,38 @@
 (function(){
 // EN translations. Bulgarian is the default text kept in the HTML itself.
 var EN={
+  "pack.zigbee.note": "Prices below are for the Zigbee packages.",
+  "pack.matter.h": "Zigbee and Matter package",
+  "pack.matter.p": "A planned package with built-in Zigbee and a Matter over Thread module. It will cost more than the equivalent Zigbee package.",
+  "pack.matter.quote": "Price on request",
+  "pack.matter.cta": "Ask about the Matter package",
+  "catalog.pick": "Show devices for",
+  "catalog.all": "All hubs",
+  "catalog.zigbee.h": "Zigbee devices",
+  "catalog.zigbee.p": "For the external-antenna hub, the standard hub and the Matter hub.",
+  "catalog.zigbee.plug.h": "Smart plugs",
+  "catalog.zigbee.plug.p": "Switch connected appliances on or off.",
+  "catalog.quote": "Price varies by model",
+  "catalog.zigbee.lights.h": "Lights and bulbs",
+  "catalog.zigbee.lights.p": "Control lighting and brightness, depending on the model.",
+  "catalog.zigbee.sensors.h": "Sensors",
+  "catalog.zigbee.sensors.p": "For motion, door or window opening, temperature and humidity.",
+  "catalog.zigbee.cta": "Ask about Zigbee devices",
+  "catalog.matter.h": "Matter over Thread devices",
+  "catalog.matter.p": "Planned options for the Matter hub. We check the model’s compatibility and availability before quoting.",
+  "catalog.matter.plug.h": "Smart plugs",
+  "catalog.matter.plug.p": "Switch connected appliances on or off.",
+  "catalog.matter.lights.h": "Lights and bulbs",
+  "catalog.matter.lights.p": "Control lighting and brightness, depending on the model.",
+  "catalog.matter.sensors.h": "Sensors",
+  "catalog.matter.sensors.p": "For motion, door or window opening, temperature and humidity.",
+  "catalog.matter.cta": "Ask about Matter devices",
+  "topic.matter.package": "Zigbee and Matter package",
+  "topic.devices.zigbee": "Zigbee devices",
+  "topic.devices.matter": "Matter over Thread devices",
+  "ct.hub": "Preferred hub",
+  "ct.hub.any": "Undecided",
+
   "inst.models": "STEVORA Hub models",
   "inst.packages": "Packages",
   "pk1.price": "€284",
@@ -44,7 +76,7 @@ var EN={
 "feat.7h":"Users and permissions","feat.7":"Choose who can control devices and protect sign-in with two-factor authentication.",
 "feat.8h":"Maintenance","feat.8":"Back up your system and check for updates in STEVORA.",
 "how.h":"Hub, apps and wall panel",
-"how.1":"The system runs on your home hub and uses Home Assistant to connect to compatible devices.",
+"how.1":"STEVORA OS runs on your home hub and connects compatible devices. Control them from your browser or the app.",
 "how.2h":"Phone and tablet apps","how.2":"Open the app on Android, iPhone or iPad to control the same devices you see in the browser.",
 "how.3h":"Wall panels","how.3":"Use an Android tablet as a dedicated control screen for a room or your whole home.",
 "lite.i1":"Hub with STEVORA OS pre-installed, built-in Zigbee and 4 GB of memory. Includes the enclosure, cooling and power supply.","lite.i2":"Access to the Android app by invitation","lite.i3":"We set up and test the hub before shipping.",
@@ -79,7 +111,6 @@ var EN={
 "cmp.source":"Manufacturer’s guide",
 "cmp.h":"STEVORA and other smart home systems",
 "cmp.lead":"When choosing a system, consider the devices you own, who will set them up and which features need a subscription.",
-"cmp.ha":"Home Assistant connects compatible devices on your home network. STEVORA includes it and adds its own interface and an optional installation service.",
 "cmp.apple":"Apple Home requires a compatible home hub for control when you’re away. STEVORA has apps for iPhone, iPad and Android.",
 "cmp.google":"Google Home Premium includes extras such as extended video history. Everyday local control with STEVORA is subscription-free.",
 "cmp.st":"SmartThings can run automations on its hub. With STEVORA, you can also control compatible devices from different brands locally.",
@@ -142,13 +173,24 @@ f.addEventListener("submit",function(ev){
   if(!d.get("consent")||!d.get("name")||!d.get("email")){m.textContent=t("js.consent");return}
   if(!S.email){m.textContent=t("js.noemail");return}
   var topic=f.elements.type.selectedOptions[0].textContent;
-  var fields=lang==="en" ? ["Name", "Email", "Phone", "Town or region", "Topic", "Message"] : ["Име", "Имейл", "Телефон", "Населено място или област", "Тема", "Съобщение"];
-  var values=[d.get("name"),d.get("email"),d.get("phone"),d.get("city"),topic,d.get("msg")];
+  var hub=f.elements.hub.value ? f.elements.hub.selectedOptions[0].textContent : "";
+  var fields=lang==="en" ? ["Name", "Email", "Phone", "Town or region", "Topic", "Hub", "Message"] : ["Име", "Имейл", "Телефон", "Населено място или област", "Тема", "Хъб", "Съобщение"];
+  var values=[d.get("name"),d.get("email"),d.get("phone"),d.get("city"),topic,hub,d.get("msg")];
   var body=values.map(function(value,i){return value ? fields[i]+": "+value : ""}).filter(Boolean).join("\n");
   m.textContent=t("js.ok");
   location.href="mailto:"+encodeURIComponent(S.email).replace("%40","@")+"?subject="+encodeURIComponent(t("js.sub"))+"&body="+encodeURIComponent(body);
 });
-document.querySelectorAll("[data-pack]").forEach(function(b){b.addEventListener("click",function(){var s=f.querySelector("select[name=type]");for(var i=0;i<s.options.length;i++){if(s.options[i].value===b.dataset.pack)s.selectedIndex=i}})});
+var deviceHub=document.getElementById("device-hub");
+deviceHub.addEventListener("change",function(){
+  document.getElementById("matter-devices").hidden=deviceHub.value==="classic"||deviceHub.value==="zigbee";
+  f.elements.hub.value=deviceHub.value==="all" ? "" : deviceHub.value;
+});
+document.querySelectorAll("[data-pack]").forEach(function(button){
+  button.addEventListener("click",function(){
+    f.elements.type.value=button.dataset.pack;
+    if(button.dataset.hub) f.elements.hub.value=button.dataset.hub;
+  });
+});
 var saved=null;try{saved=localStorage.getItem("stevora-lang")}catch(e){}
 fillSite();
 if(saved==="en"||(!saved&&(navigator.language||"").slice(0,2)!=="bg"))setLang("en");

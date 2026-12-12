@@ -6,7 +6,7 @@
 <title>STEVORA — Умният дом по твоя начин</title>
 <meta name="description" content="Управлявай осветлението, температурата и уредите със STEVORA. Разгледай хъбовете, пакетите и услугите за инсталация.">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=hub-catalog">
 </head>
 <body>
 
@@ -97,7 +97,7 @@
 <section id="how" class="sec">
   <h2 data-i18n="how.h">Хъб, приложения и стенен панел</h2>
   <div class="grid g3">
-    <article class="card big"><span class="num">1</span><h3>STEVORA OS</h3><p data-i18n="how.1">Системата работи на хъба у дома. Тя използва Home Assistant за връзка със съвместими устройства.</p></article>
+    <article class="card big"><span class="num">1</span><h3>STEVORA OS</h3><p data-i18n="how.1">STEVORA OS работи на хъба у дома и свързва съвместимите устройства. Управляваш ги от браузъра или приложението.</p></article>
     <article class="card big"><span class="num">2</span><h3 data-i18n="how.2h">Приложения за телефон и таблет</h3><p data-i18n="how.2">Отвори приложението на Android, iPhone или iPad и управлявай същите устройства, които виждаш в браузъра.</p></article>
     <article class="card big"><span class="num">3</span><h3 data-i18n="how.3h">Стенни панели</h3><p data-i18n="how.3">Използвай Android таблет като постоянен екран за една стая или за целия дом.</p></article>
   </div>
@@ -117,6 +117,7 @@
     <article class="pack"><img src="assets/hub-matter.jpg" alt="" loading="lazy"><h3 data-i18n="hub.matter">Хъб със Zigbee и Matter</h3><p data-i18n="hub.matter.desc">Модел в разработка. Освен вградения Zigbee има модул за съвместими Matter устройства, които работят през Thread.</p></article>
   </div>
   <h3 class="sub" data-i18n="inst.packages">Пакети</h3>
+  <p class="fine" data-i18n="pack.zigbee.note">Посочените цени са за пакетите със Zigbee.</p>
   <div class="packs">
     <article class="pack"><h3>STEVORA Lite</h3><p class="pk-d" data-i18n="pk1.d">За самостоятелна настройка у дома.</p><div class="pk-p"><b data-i18n="pk1.price">284 €</b><small data-i18n="pk.fin">с включен ДДС</small></div>
       <ul class="ul"><li data-i18n="lite.i1">Хъб с предварително инсталирана STEVORA OS, вграден Zigbee и 4 GB памет. Включени са корпус, охлаждане и захранване.</li><li data-i18n="lite.i2">Достъп с покана до приложението за Android</li><li data-i18n="lite.i3">Подготвяме и тестваме хъба преди изпращане.</li><li data-i18n="pk.w">1 година гаранция за производствени дефекти на хардуера</li></ul>
@@ -131,6 +132,14 @@
       <ul class="ul"><li data-i18n="pk4.i1">Оглед и план според устройствата в дома</li><li data-i18n="pk4.i2">Цена за поддръжка според проблема, на място или от разстояние</li></ul>
       <a class="btn btn-sm" href="#contact" data-pack="custom" data-i18n="pk.cta">Към запитването</a></article>
   </div>
+  <div class="packs one">
+    <article class="pack">
+      <h3 data-i18n="pack.matter.h">Пакет със Zigbee и Matter</h3>
+      <p class="pk-d" data-i18n="pack.matter.p">Планиран пакет с вграден Zigbee и модул за Matter през Thread. Ще струва повече от съответния пакет със Zigbee.</p>
+      <p class="price ok" data-i18n="pack.matter.quote">Цена при запитване</p>
+      <a class="btn" href="#contact" data-pack="matter-package" data-hub="matter" data-i18n="pack.matter.cta">Попитай за Matter пакета</a>
+    </article>
+  </div>
   <p class="fine" data-i18n="lite.fine">Телефонът се осигурява отделно. За посещения на повече от 20 км от Пловдив пътните разходи са 0,37 €/км за разстоянието над 20 км във всяка посока.</p>
   <p class="fine" data-i18n="inst.terms">Ако купиш системата с инсталация от нас, приспадаме платените 50 € за консултация от цената на инсталацията. При самостоятелна инсталация таксата за консултация не се възстановява.</p>
   <h3 class="sub" data-i18n="inst.sub">Отделни услуги</h3>
@@ -141,6 +150,10 @@
     <article class="card pkg"><h3 data-i18n="inst.p4h">Обучение и поддръжка</h3><p data-i18n="inst.p4">Показваме как да управляваш устройствата си. Помагаме с автоматизации и при проблеми със системата.</p><div class="price ok" data-i18n="inst.pr4">Обучението е включено при инсталация. Ако го поръчаш отделно, цената е 25 € плюс пътни разходи при нужда. Поддръжката се договаря отделно, на място или от разстояние.</div></article>
   </div>
   <h3 class="sub" data-i18n="ad.h">Допълнителни устройства</h3>
+  <label class="catalog-filter" for="device-hub"><span data-i18n="catalog.pick">Покажи устройства за</span><select id="device-hub" aria-controls="zigbee-devices matter-devices"><option value="all" data-i18n="catalog.all">Всички хъбове</option><option value="classic" data-i18n="hub.classic">Хъб с външна антена</option><option value="zigbee" data-i18n="hub.standard">Базов хъб с вграден Zigbee</option><option value="matter" data-i18n="hub.matter">Хъб със Zigbee и Matter</option></select></label>
+<div id="zigbee-devices">
+<h3 class="sub" data-i18n="catalog.zigbee.h">Zigbee устройства</h3>
+<p class="fine" data-i18n="catalog.zigbee.p">За хъба с външна антена, базовия хъб и хъба с Matter.</p>
   <div class="grid g4 opts">
     <article class="card pkg"><h3 data-i18n="ad.1h">Ключове и модули</h3><p data-i18n="ad.1">За включване и изключване на осветление и съвместими уреди.</p><div class="price ok" data-i18n="ad.1p">от 21 € на брой</div></article>
     <article class="card pkg"><h3 data-i18n="ad.2h">Модули за LED ленти</h3><p data-i18n="ad.2">За включване, регулиране на яркостта и управление на LED ленти чрез сцени.</p><div class="price ok" data-i18n="ad.2p">от 82 € на брой</div></article>
@@ -152,6 +165,16 @@
       <ul class="ul"><li data-i18n="ad.pi1">4 смарт радиаторни термостата</li><li data-i18n="ad.pi3">При поръчка с инсталация настройваме стаите, температурите и графиците.</li></ul>
       <a class="btn btn-sm" href="#contact" data-pack="Пакет Отопление" data-i18n="pk.cta">Към запитването</a></article>
   </div>
+
+<div class="grid g3 opts"><article class="card pkg"><h4 data-i18n="catalog.zigbee.plug.h">Умни контакти</h4><p data-i18n="catalog.zigbee.plug.p">Включване и изключване на свързани уреди.</p><p class="price ok" data-i18n="catalog.quote">Цена според модела</p></article><article class="card pkg"><h4 data-i18n="catalog.zigbee.lights.h">Лампи и осветление</h4><p data-i18n="catalog.zigbee.lights.p">Управление на светлината и яркостта според модела.</p><p class="price ok" data-i18n="catalog.quote">Цена според модела</p></article><article class="card pkg"><h4 data-i18n="catalog.zigbee.sensors.h">Сензори</h4><p data-i18n="catalog.zigbee.sensors.p">За движение, отваряне на врата или прозорец, температура и влажност.</p><p class="price ok" data-i18n="catalog.quote">Цена според модела</p></article></div>
+<a class="btn" href="#contact" data-pack="devices-zigbee" data-hub="" data-i18n="catalog.zigbee.cta">Попитай за Zigbee устройства</a>
+</div>
+<div id="matter-devices">
+<h3 class="sub" data-i18n="catalog.matter.h">Matter устройства през Thread</h3>
+<p class="fine" data-i18n="catalog.matter.p">Планирани опции за хъба с Matter. Проверяваме съвместимостта и наличността на конкретния модел преди оферта.</p>
+<div class="grid g3 opts"><article class="card pkg"><h4 data-i18n="catalog.matter.plug.h">Умни контакти</h4><p data-i18n="catalog.matter.plug.p">Включване и изключване на свързани уреди.</p><p class="price ok" data-i18n="catalog.quote">Цена според модела</p></article><article class="card pkg"><h4 data-i18n="catalog.matter.lights.h">Лампи и осветление</h4><p data-i18n="catalog.matter.lights.p">Управление на светлината и яркостта според модела.</p><p class="price ok" data-i18n="catalog.quote">Цена според модела</p></article><article class="card pkg"><h4 data-i18n="catalog.matter.sensors.h">Сензори</h4><p data-i18n="catalog.matter.sensors.p">За движение, отваряне на врата или прозорец, температура и влажност.</p><p class="price ok" data-i18n="catalog.quote">Цена според модела</p></article></div>
+<a class="btn" href="#contact" data-pack="devices-matter" data-hub="matter" data-i18n="catalog.matter.cta">Попитай за Matter устройства</a>
+</div>
   <p class="fine" data-i18n="ad.fine">Цените на допълнителните устройства са без монтаж и пътни разходи. При огледа проверяваме съвместимостта. За свързване на модули и предпазители даваме отделна оферта според електрическата инсталация.</p>
   <div class="steps">
     <div><b>1</b><span data-i18n="inst.s1">Запитване</span></div>
@@ -166,9 +189,6 @@
   <h2 data-i18n="cmp.h">STEVORA и други системи за умен дом</h2>
   <p class="sec-lead" data-i18n="cmp.lead">При избора на система има значение кои устройства имаш, кой ще ги настрои и кои функции изискват абонамент.</p>
   <div class="grid g3">
-    <article class="card cmp"><h3>Home Assistant</h3>
-      <p data-i18n="cmp.ha">Home Assistant свързва съвместими устройства в домашната мрежа. STEVORA го включва и добавя собствен интерфейс и възможност за инсталация на място.</p>
-      <a class="src" href="https://www.home-assistant.io/faq/is-my-data-private/" target="_blank" rel="noopener" data-i18n="cmp.source">От производителя</a></article>
     <article class="card cmp"><h3>Apple Home</h3>
       <p data-i18n="cmp.apple">За да управляваш Apple Home извън дома, ти трябва съвместим домашен хъб. STEVORA има приложения за iPhone, iPad и Android.</p>
       <a class="src" href="https://support.apple.com/en-ie/102557" target="_blank" rel="noopener" data-i18n="cmp.source">От производителя</a></article>
@@ -224,7 +244,8 @@
     <label><span data-i18n="ct.phone">Телефон (по желание)</span><input name="phone" type="tel" autocomplete="tel"></label>
     <label><span data-i18n="ct.city">Населено място или област</span><input name="city"></label>
     <label class="full"><span data-i18n="ct.type">Тема на запитването</span>
-      <select name="type"><option value="STEVORA Lite" data-i18n="topic.lite">STEVORA Lite</option><option value="STEVORA Lite + Инсталация" data-i18n="topic.installed">STEVORA Lite с инсталация</option><option value="STEVORA Дом" data-i18n="topic.home">STEVORA Дом</option><option value="custom" data-i18n="topic.custom">Пакет по поръчка</option><option value="Пакет Отопление" data-i18n="topic.heating">Пакет „Отопление“</option><option value="Допълнителни опции / Add-ons" data-i18n="topic.addons">Допълнителни устройства</option><option value="Консултация / Consultation" data-i18n="topic.consult">Консултация</option><option value="Инсталация на системата / System installation" data-i18n="topic.install">Инсталация на системата</option><option value="Стенни панели / Wall panels" data-i18n="topic.panels">Стенни панели</option><option value="Друго / Other" data-i18n="topic.other">Друго</option></select></label>
+      <select name="type"><option value="STEVORA Lite" data-i18n="topic.lite">STEVORA Lite</option><option value="STEVORA Lite + Инсталация" data-i18n="topic.installed">STEVORA Lite с инсталация</option><option value="STEVORA Дом" data-i18n="topic.home">STEVORA Дом</option><option value="matter-package" data-i18n="topic.matter.package">Пакет със Zigbee и Matter</option><option value="devices-zigbee" data-i18n="topic.devices.zigbee">Zigbee устройства</option><option value="devices-matter" data-i18n="topic.devices.matter">Matter устройства през Thread</option><option value="custom" data-i18n="topic.custom">Пакет по поръчка</option><option value="Пакет Отопление" data-i18n="topic.heating">Пакет „Отопление“</option><option value="Допълнителни опции / Add-ons" data-i18n="topic.addons">Допълнителни устройства</option><option value="Консултация / Consultation" data-i18n="topic.consult">Консултация</option><option value="Инсталация на системата / System installation" data-i18n="topic.install">Инсталация на системата</option><option value="Стенни панели / Wall panels" data-i18n="topic.panels">Стенни панели</option><option value="Друго / Other" data-i18n="topic.other">Друго</option></select></label>
+    <label class="full"><span data-i18n="ct.hub">Предпочитан хъб</span><select name="hub"><option value="" data-i18n="ct.hub.any">Още не съм избрал</option><option value="classic" data-i18n="hub.classic">Хъб с външна антена</option><option value="zigbee" data-i18n="hub.standard">Базов хъб с вграден Zigbee</option><option value="matter" data-i18n="hub.matter">Хъб със Zigbee и Matter</option></select></label>
     <label class="full"><span data-i18n="ct.msg">Твоето запитване</span><textarea name="msg" rows="4"></textarea></label>
     <label class="check full"><input type="checkbox" name="consent" required><span data-i18n="ct.consent">Разрешавам данните ми да бъдат включени в имейла, за да получа отговор.</span></label>
     <button class="btn" type="submit" data-i18n="ct.send">Подготви имейл</button>
@@ -241,7 +262,6 @@
 <footer>
   <div class="foot">
     <div class="brand"><img src="assets/logo.png" alt="" width="28" height="28"><span>STEVORA</span></div>
-    <p data-i18n="ft.p">STEVORA е независим проект. Home Assistant и Open Home Foundation не са свързани с проекта и не го одобряват официално. Всички марки принадлежат на съответните им притежатели.</p>
     <p><a href="#privacy" data-i18n="ft.priv">Поверителност</a> · <a href="#terms" data-i18n="ft.terms">Лицензи и условия</a></p>
   </div>
   <div class="legal" id="privacy">
@@ -251,6 +271,7 @@
   </div>
   <div class="legal" id="terms">
     <h3 data-i18n="tm.h">Лицензи и условия</h3>
+    <p data-i18n="ft.p">STEVORA е независим проект. Home Assistant и Open Home Foundation не са свързани с проекта и не го одобряват официално. Всички марки принадлежат на съответните им притежатели.</p>
     <p data-i18n="tm.p1">STEVORA е софтуер със собствен лиценз. Компонентите с отворен код запазват своите лицензи.<br><a data-site-href="terms" href="https://github.com/stefan1318/stevora-os-updates/blob/main/TERMS.md">условия за ползване</a> · <a data-site-href="license" href="https://github.com/stefan1318/stevora-os-updates/blob/main/LICENSE">лиценз на STEVORA</a> · <a data-site-href="notices" href="https://github.com/stefan1318/stevora-os-updates/blob/main/THIRD_PARTY_NOTICES.md">лицензи на външни компоненти</a></p>
   </div>
   <p><a href="https://www.facebook.com/share/1JiAscm3je/?mibextid=wwXIfr">Facebook</a> · <a href="https://www.instagram.com/stevorahome?gwpx=b2s1YnM3ZnJubXhq&amp;utm_source=qr">Instagram</a> · <a href="https://www.tiktok.com/@stevorahome?_r=1&amp;_t=ZN-9CAMiyqeh7a">TikTok</a></p>
@@ -258,6 +279,6 @@
 </footer>
 
 <script src="config.js"></script>
-<script src="app.js?v=voice-20261212"></script>
+<script src="app.js?v=hub-catalog"></script>
 </body>
 </html>
