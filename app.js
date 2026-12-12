@@ -123,7 +123,7 @@ function setLang(l){
   alts.forEach(function(e){var k=e.dataset.i18nAlt;e.setAttribute("alt",(l==="en"&&EN[k])?EN[k]:e.dataset.bg)});
   document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});
   document.title=l==="en"?"STEVORA — A smart home your way":"STEVORA — Умният дом по твоя начин";
-  var tv=document.getElementById('tour');if(tv){var wasPlaying=false;tv.poster='assets/video/poster-'+l+'.jpg';tv.querySelector('source').src='assets/video/stevora-'+l+'.mp4';tv.load()}var lv=document.getElementById('live');if(lv){lv.poster='assets/video/os-live-poster-'+l+'.jpg';lv.querySelector('source').src='assets/video/os-live-'+l+'.mp4';lv.load()}['ios','android'].forEach(function(d){var v=document.getElementById('app-'+d);if(v){v.poster='assets/video/app-'+d+'-poster-'+l+'.jpg';v.querySelector('source').src='assets/video/app-'+d+'-'+l+'.mp4';v.load()}});
+  var tv=document.getElementById('tour');if(tv){var wasPlaying=false;tv.poster='assets/video/poster-'+l+'.jpg?v=voice-20261212';tv.querySelector('source').src='assets/video/stevora-'+l+'.mp4?v=voice-20261212';tv.load()}var lv=document.getElementById('live');if(lv){lv.poster='assets/video/os-live-poster-'+l+'.jpg?v=voice-20261212';lv.querySelector('source').src='assets/video/os-live-'+l+'.mp4?v=voice-20261212';lv.load()}['ios','android'].forEach(function(d){var v=document.getElementById('app-'+d);if(v){v.poster='assets/video/app-'+d+'-poster-'+l+'.jpg?v=voice-20261212';v.querySelector('source').src='assets/video/app-'+d+'-'+l+'.mp4?v=voice-20261212';v.load()}});
   fillSite();
   try{localStorage.setItem("stevora-lang",l)}catch(e){}
 }
