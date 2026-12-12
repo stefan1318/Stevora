@@ -1,10 +1,16 @@
 (function(){
 // EN translations. Bulgarian is the default text kept in the HTML itself.
 var EN={
+  "hub.classic": "With an external antenna",
+  "hub.classic.desc": "A hub with an external antenna for Zigbee devices and STEVORA OS pre-installed.",
+  "hub.standard": "With built-in Zigbee",
+  "hub.standard.desc": "Our new base model is in development. Pair compatible Zigbee devices directly with the hub, without buying a separate adapter.",
+  "hub.matter": "With Zigbee and Matter",
+  "hub.matter.desc": "A new model in development with built-in Zigbee and an additional module for Matter devices that use Thread.",
 "nav.video":"Video","vd.h":"A walk through STEVORA","vd.apps.h":"The apps live","vd.apps.lead":"iPhone and Android: home, climate, energy and the AI assistant with the breathing orb.","vd.live.h":"STEVORA OS live","vd.live.lead":"The whole system in action: lighting, climate, security, the live energy flow, the AI assistant and settings.","vd.lead":"The hub, the browser, iPhone and iPad, Android and the wall panel — with a voice-over explaining what happens.",
 "nav.idea":"Idea","nav.features":"Features","nav.how":"How it works","nav.install":"Installation","nav.compare":"Comparison","nav.faq":"FAQ","nav.cta":"Enquire",
 "hero.eyebrow":"A smart home operating system",
-"hero.h1":"Your home, <em>one calm interface.</em>",
+"hero.h1":"A smart home <em>your way.</em>",
 "hero.lead":"Connect your devices once and the home presents itself. The same view in the browser, on Android and on iPhone/iPad, in Bulgarian and English, with control over your data.",
 "hero.cta1":"Request an installation","hero.cta2":"See the idea",
 "hero.note":"Under active development. Version 2.0 is not yet fully verified on physical hardware — see “Status” below.",
@@ -110,7 +116,7 @@ function setLang(l){
   els.forEach(function(e){var k=e.dataset.i18n;e.innerHTML=(l==="en"&&EN[k]!==undefined)?EN[k]:e.dataset.bg});
   alts.forEach(function(e){var k=e.dataset.i18nAlt;e.setAttribute("alt",(l==="en"&&EN[k])?EN[k]:e.dataset.bg)});
   document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===l)});
-  document.title=l==="en"?"STEVORA — Your home, one calm interface":"STEVORA — Домът ти, един спокоен интерфейс";
+  document.title=l==="en"?"STEVORA — A smart home your way":"STEVORA — Умният дом по твоя начин";
   var tv=document.getElementById('tour');if(tv){var wasPlaying=false;tv.poster='assets/video/poster-'+l+'.jpg';tv.querySelector('source').src='assets/video/stevora-'+l+'.mp4';tv.load()}var lv=document.getElementById('live');if(lv){lv.poster='assets/video/os-live-poster-'+l+'.jpg';lv.querySelector('source').src='assets/video/os-live-'+l+'.mp4';lv.load()}['ios','android'].forEach(function(d){var v=document.getElementById('app-'+d);if(v){v.poster='assets/video/app-'+d+'-poster-'+l+'.jpg';v.querySelector('source').src='assets/video/app-'+d+'-'+l+'.mp4';v.load()}});
   fillSite();
   try{localStorage.setItem("stevora-lang",l)}catch(e){}
