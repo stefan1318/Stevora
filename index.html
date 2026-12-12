@@ -6,7 +6,7 @@
 <title>STEVORA — Умният дом по твоя начин</title>
 <meta name="description" content="Управлявай осветлението, температурата и уредите със STEVORA. Разгледай хъбовете, пакетите и услугите за инсталация.">
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=hub-catalog">
+<link rel="stylesheet" href="style.css?v=developers-v1">
 </head>
 <body>
 
@@ -20,6 +20,7 @@
     <a href="#install" data-i18n="nav.install">Пакети и цени</a>
     <a href="#compare" data-i18n="nav.compare">Сравнение</a>
     <a href="#soon" data-i18n="nav.soon">В разработка</a>
+    <a href="#developers" data-i18n="build.nav">За строители</a>
     <a href="#faq" data-i18n="nav.faq">Въпроси</a>
   </nav>
   <div class="nav-r">
@@ -235,6 +236,46 @@
   </div>
 </section>
 
+<section id="developers" class="sec" aria-labelledby="developers-title">
+  <h2 id="developers-title" data-i18n="build.title">За строителни фирми и инвеститори</h2>
+  <p class="sec-lead" data-i18n="build.intro">Планирате жилищна сграда или комплекс от къщи? Уточняваме с вашия екип как обитателите ще управляват осветлението, климата и съвместимите щори и какво да се предвиди в инсталацията.</p>
+  <p class="sec-lead" data-i18n="build.pilot">Можем да започнем с едно пилотно жилище. След оглед уточняваме обхвата и подготвяме оферта за обекта.</p>
+  <div class="development-layout">
+    <figure>
+      <video id="development-video" class="tour" controls preload="none" playsinline poster="assets/video/new-construction-poster.jpg" width="1080" height="1920">
+        <source src="assets/video/new-construction-bg.mp4" type="video/mp4">
+        <track kind="captions" src="assets/video/new-construction-bg.vtt" srclang="bg" label="Български">
+        <track kind="subtitles" src="assets/video/new-construction-en.vtt" srclang="en" label="English">
+      </video>
+      <figcaption class="fine" data-i18n="build.video">42-секунден клип на български. Налични са субтитри на български и английски.</figcaption>
+    </figure>
+    <div>
+      <h3 id="development-form-title" data-i18n="build.form">Разкажете ни за вашия обект</h3>
+      <p class="fine" data-i18n="build.email.help">Формата подготвя имейл за преглед и изпращане.</p>
+      <form id="development-form" class="form" aria-labelledby="development-form-title" novalidate>
+        <label><span data-i18n="ct.name">Име</span><input name="name" autocomplete="name" required></label>
+        <label><span data-i18n="build.company">Фирма</span><input name="company" autocomplete="organization" required></label>
+        <label><span data-i18n="ct.email">Имейл</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span data-i18n="build.location">Местоположение на обекта</span><input name="projectLocation" autocomplete="address-level2" required></label>
+        <label><span data-i18n="build.stage">Етап на строителството</span>
+          <select name="stage" required>
+            <option value="" data-i18n="build.stage.placeholder">Изберете етап</option>
+            <option value="design" data-i18n="build.stage.design">Планиране или проектиране</option>
+            <option value="construction" data-i18n="build.stage.construction">В строеж</option>
+            <option value="fitout" data-i18n="build.stage.fitout">Инсталации или довършителни работи</option>
+            <option value="complete" data-i18n="build.stage.complete">Завършен строеж</option>
+          </select>
+        </label>
+        <label><span data-i18n="build.homes">Брой жилища</span><input name="homes" type="number" inputmode="numeric" min="1" step="1" required></label>
+        <label class="full"><span data-i18n="build.details">Детайли за проекта (по желание)</span><textarea name="details" rows="3"></textarea></label>
+        <label class="check full"><input type="checkbox" name="consent" required><span data-i18n="ct.consent">Разрешавам данните ми да бъдат включени в имейла, за да получа отговор.</span></label>
+        <button class="btn" type="submit" data-i18n="ct.send">Подготви имейл</button>
+        <p id="development-form-msg" class="fine full" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="sec alt">
   <h2 data-i18n="ct.h">Свържи се с нас</h2>
   <p class="sec-lead" data-i18n="ct.lead">Избери пакет или опиши какво искаш да управляваш у дома. После прегледай и изпрати запитването от своята поща.</p>
@@ -279,6 +320,6 @@
 </footer>
 
 <script src="config.js"></script>
-<script src="app.js?v=hub-catalog"></script>
+<script src="app.js?v=developers-v1"></script>
 </body>
 </html>

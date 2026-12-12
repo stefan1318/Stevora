@@ -1,6 +1,26 @@
 (function(){
 // EN translations. Bulgarian is the default text kept in the HTML itself.
 var EN={
+  "build.nav": "For developers",
+  "build.title": "For builders and property developers",
+  "build.intro": "Planning a new apartment building or housing development? We work with your team to decide how residents will control lighting, climate and compatible blinds, and what to allow for in the building installation.",
+  "build.pilot": "Start with one pilot home. After a site visit, we agree the scope and prepare a quote for the development.",
+  "build.video": "42-second video in Bulgarian. English subtitles are available.",
+  "build.form": "Tell us about your development",
+  "build.email.help": "The form prepares an email for you to review and send.",
+  "build.company": "Company",
+  "build.location": "Project location",
+  "build.stage": "Construction stage",
+  "build.stage.placeholder": "Select a stage",
+  "build.stage.design": "Planning or design",
+  "build.stage.construction": "Construction underway",
+  "build.stage.fitout": "Services or fit-out",
+  "build.stage.complete": "Building complete",
+  "build.homes": "Number of homes",
+  "build.details": "Project details (optional)",
+  "build.subject": "STEVORA enquiry for a residential development",
+  "build.invalid": "Enter your name, company, a valid email address, project location, construction stage and a whole number of homes. Please also tick the consent box.",
+
   "pack.zigbee.note": "Prices below are for the Zigbee packages.",
   "pack.matter.h": "Zigbee and Matter package",
   "pack.matter.p": "A planned package with built-in Zigbee and a Matter over Thread module. It will cost more than the equivalent Zigbee package.",
@@ -138,7 +158,7 @@ var EN={
 "js.noemail":"Please call the number below to get in touch.","js.consent":"Enter your name and email address and tick the consent box.","js.ok":"If your email app doesn’t open, contact us at the email address below.",
 "js.sub":"STEVORA enquiry"
 };
-var BG_MSG={"js.noemail":"Свържи се с нас по телефона, посочен по-долу.","js.consent":"Въведи име и имейл и отбележи съгласието си.","js.ok":"Ако пощата ти не се отвори, пиши ни на адреса по-долу.","js.sub":"Запитване за STEVORA"};
+var BG_MSG={"build.subject":"Запитване за STEVORA в ново строителство","build.invalid":"Въведете име, фирма, валиден имейл, местоположение, етап и цял брой жилища. Отбележете и съгласието си.","js.noemail":"Свържи се с нас по телефона, посочен по-долу.","js.consent":"Въведи име и имейл и отбележи съгласието си.","js.ok":"Ако пощата ти не се отвори, пиши ни на адреса по-долу.","js.sub":"Запитване за STEVORA"};
 var lang="bg";
 var els=document.querySelectorAll("[data-i18n]"),alts=document.querySelectorAll("[data-i18n-alt]");
 els.forEach(function(e){e.dataset.bg=e.innerHTML});
@@ -146,7 +166,7 @@ alts.forEach(function(e){e.dataset.bg=e.getAttribute("alt")});
 function t(k){return lang==="en"?EN[k]:BG_MSG[k]}
 function setLang(l){
   lang=l;document.documentElement.lang=l;
-  document.getElementById("form-msg").textContent="";
+  document.querySelectorAll("form [role=status]").forEach(function(e){e.textContent="";});
   document.querySelector('meta[name="description"]').content=l==="en"?"Control lighting, temperature and appliances with STEVORA. Explore home hubs, packages and installation services.":"Управлявай осветлението, температурата и уредите със STEVORA. Разгледай хъбовете, пакетите и услугите за инсталация.";
   document.querySelector(".lang").setAttribute("aria-label",l==="en"?"Language":"Език");
   document.getElementById("burger").setAttribute("aria-label",l==="en"?"Menu":"Меню");
@@ -176,9 +196,29 @@ f.addEventListener("submit",function(ev){
   var hub=f.elements.hub.value ? f.elements.hub.selectedOptions[0].textContent : "";
   var fields=lang==="en" ? ["Name", "Email", "Phone", "Town or region", "Topic", "Hub", "Message"] : ["Име", "Имейл", "Телефон", "Населено място или област", "Тема", "Хъб", "Съобщение"];
   var values=[d.get("name"),d.get("email"),d.get("phone"),d.get("city"),topic,hub,d.get("msg")];
+  openEnquiry(S.email,t("js.sub"),fields,values,m);
+});
+function openEnquiry(email,subject,fields,values,status){
   var body=values.map(function(value,i){return value ? fields[i]+": "+value : ""}).filter(Boolean).join("\n");
-  m.textContent=t("js.ok");
-  location.href="mailto:"+encodeURIComponent(S.email).replace("%40","@")+"?subject="+encodeURIComponent(t("js.sub"))+"&body="+encodeURIComponent(body);
+  status.textContent=t("js.ok");
+  location.href="mailto:"+encodeURIComponent(email).replace("%40","@")+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
+
+var developmentForm=document.getElementById("development-form");
+var developmentStatus=document.getElementById("development-form-msg");
+developmentForm.addEventListener("submit",function(event){
+  event.preventDefault();
+  var data=new FormData(developmentForm), site=window.SITE||{};
+  var name=data.get("name").trim(), company=data.get("company").trim(), projectLocation=data.get("projectLocation").trim();
+  var homes=developmentForm.elements.homes.valueAsNumber;
+  if(!developmentForm.checkValidity()||!name||!company||!projectLocation||!Number.isSafeInteger(homes)||homes<1){
+    developmentStatus.textContent=t("build.invalid");
+    return;
+  }
+  if(!site.email){developmentStatus.textContent=t("js.noemail");return;}
+  var stage=developmentForm.elements.stage.selectedOptions[0].textContent;
+  var fields=lang==="en" ? ["Name","Company","Email","Project location","Construction stage","Number of homes","Project details"] : ["Име","Фирма","Имейл","Местоположение","Етап на строителството","Брой жилища","Детайли"];
+  openEnquiry(site.email,t("build.subject"),fields,[name,company,data.get("email"),projectLocation,stage,homes,data.get("details").trim()],developmentStatus);
 });
 var deviceHub=document.getElementById("device-hub");
 deviceHub.addEventListener("change",function(){
